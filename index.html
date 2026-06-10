@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZ-900 Flash Cards | Final Exam</title>
+<style>
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+ :root {
+ --bg: #f6f8fa;
+ --surface: #ffffff;
+ --surface2: #f0f2f5;
+ --border: #d0d7de;
+ --border-soft: #e8ecf0;
+ --accent: #0969da;
+ --accent-light: #dbeafe;
+ --green: #1a7f37;
+ --green-light: #dcfce7;
+ --orange: #bc4c00;
+ --orange-light: #fff1e5;
+ --purple: #6639ba;
+ --purple-light: #ede9fe;
+ --red: #cf222e;
+ --red-light: #ffebe9;
+ --teal: #0e7490;
+ --teal-light: #e0f7fa;
+ --text: #1f2328;
+ --text-muted: #656d76;
+ --text-soft: #8c959f;
+ --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+ --shadow-card: 0 2px 8px rgba(0,0,0,.06), 0 8px 32px rgba(0,0,0,.05);
+ }
+
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+
+ body {
+ background: var(--bg);
+ color: var(--text);
+ font-family: 'Inter', -apple-system, sans-serif;
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ padding: 28px 16px 48px;
+ }
+
+ header {
+ text-align: center;
+ margin-bottom: 24px;
+ width: 100%;
+ max-width: 760px;
+ }
+
+ .logo-row {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ margin-bottom: 8px;
+ }
+
+ .azure-icon {
+ width: 28px; height: 28px;
+ background: linear-gradient(135deg, #0078d4 0%, #0050a0 100%);
+ border-radius: 6px;
+ display: flex; align-items: center; justify-content: center;
+ color: white; font-size: 14px; font-weight: 700;
+ }
+
+ h1 {
+ font-size: 22px;
+ font-weight: 700;
+ color: var(--text);
+ letter-spacing: -0.3px;
+ }
+
+ .subtitle {
+ color: var(--text-muted);
+ font-size: 13px;
+ margin-top: 3px;
+ }
+
+ /* TABS */
+ .filter-bar {
+ display: flex;
+ gap: 6px;
+ flex-wrap: wrap;
+ justify-content: center;
+ margin-bottom: 18px;
+ width: 100%;
+ max-width: 760px;
+ }
+
+ .filter-btn {
+ padding: 5px 13px;
+ border-radius: 20px;
+ border: 1.5px solid var(--border);
+ background: var(--surface);
+ color: var(--text-muted);
+ font-size: 12px;
+ font-family: inherit;
+ font-weight: 600;
+ cursor: pointer;
+ transition: all 0.15s;
+ display: flex; align-items: center; gap: 5px;
+ }
+ .filter-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+ .filter-btn.active[data-tag="all"] { background: var(--text); border-color: var(--text); color: white; }
+ .filter-btn.active[data-tag="part2"] { background: var(--orange); border-color: var(--orange); color: white; }
+ .filter-btn.active[data-tag="part3"] { background: var(--green); border-color: var(--green); color: white; }
+ .filter-btn.active[data-tag="part4"] { background: var(--purple); border-color: var(--purple); color: white; }
+ .filter-btn.active[data-tag="mslearn"]{ background: var(--teal); border-color: var(--teal); color: white; }
+
+ /* STATS ROW */
+ .stats-row {
+ display: flex;
+ gap: 8px;
+ justify-content: center;
+ width: 100%;
+ max-width: 760px;
+ margin-bottom: 12px;
+ flex-wrap: wrap;
+ }
+
+ .stat-chip {
+ padding: 4px 12px;
+ border-radius: 16px;
+ font-size: 12px;
+ font-weight: 600;
+ border: 1.5px solid;
+ display: flex; align-items: center; gap: 4px;
+ }
+ .chip-know { background: var(--green-light); color: var(--green); border-color: #bbf7d0; }
+ .chip-review { background: var(--red-light); color: var(--red); border-color: #fecaca; }
+ .chip-total { background: var(--accent-light); color: var(--accent); border-color: #bfdbfe; }
+
+ /* PROGRESS */
+ .progress-wrap {
+ width: 100%; max-width: 760px; margin-bottom: 16px;
+ }
+ .progress-meta {
+ display: flex; justify-content: space-between;
+ font-size: 11px; color: var(--text-soft); margin-bottom: 5px;
+ }
+ .progress-track {
+ height: 5px; background: var(--border-soft); border-radius: 99px; overflow: hidden;
+ }
+ .progress-fill {
+ height: 100%;
+ background: linear-gradient(90deg, var(--accent) 0%, #6366f1 100%);
+ transition: width 0.4s ease;
+ border-radius: 99px;
+ }
+
+ /* CARD */
+ .card-area {
+ width: 100%; max-width: 760px;
+ perspective: 1200px;
+ margin-bottom: 18px;
+ }
+
+ .card {
+ width: 100%; min-height: 240px;
+ position: relative;
+ transform-style: preserve-3d;
+ transition: transform 0.5s cubic-bezier(0.4,0.2,0.2,1);
+ cursor: pointer;
+ }
+ .card.flipped { transform: rotateY(180deg); }
+
+ .card-face {
+ position: absolute;
+ width: 100%; min-height: 240px;
+ backface-visibility: hidden;
+ border-radius: 16px;
+ border: 1.5px solid var(--border);
+ display: flex; flex-direction: column;
+ justify-content: center; align-items: center;
+ padding: 32px 36px;
+ text-align: center;
+ box-shadow: var(--shadow-card);
+ }
+
+ .card-front { background: var(--surface); }
+ .card-back { background: #f0fdf4; border-color: #bbf7d0; transform: rotateY(180deg); }
+
+ .card-tag {
+ position: absolute; top: 14px; right: 16px;
+ font-size: 10px; font-weight: 700; letter-spacing: 1px;
+ text-transform: uppercase; padding: 3px 9px; border-radius: 10px;
+ border: 1.5px solid;
+ }
+ .tag-part2 { background: var(--orange-light); color: var(--orange); border-color: #fed7aa; }
+ .tag-part3 { background: var(--green-light); color: var(--green); border-color: #bbf7d0; }
+ .tag-part4 { background: var(--purple-light); color: var(--purple); border-color: #ddd6fe; }
+ .tag-mslearn{ background: var(--teal-light); color: var(--teal); border-color: #99f6e4; }
+
+ .card-number {
+ position: absolute; top: 14px; left: 16px;
+ font-size: 11px; color: var(--text-soft);
+ font-family: 'JetBrains Mono', monospace;
+ font-weight: 500;
+ }
+
+ .card-hint {
+ position: absolute; bottom: 14px;
+ color: var(--text-soft); font-size: 11px;
+ display: flex; align-items: center; gap: 4px;
+ }
+
+ .card-question {
+ font-size: 18px; font-weight: 600; line-height: 1.55;
+ color: var(--text); max-width: 620px;
+ }
+
+ .answer-label {
+ font-size: 10px; font-weight: 700; letter-spacing: 2px;
+ text-transform: uppercase; color: var(--green);
+ margin-bottom: 12px;
+ display: flex; align-items: center; gap: 5px;
+ }
+
+ .card-answer {
+ font-size: 14.5px; line-height: 1.75;
+ color: #1e3a2e; max-width: 620px;
+ }
+
+ .card-answer b { color: var(--text); }
+
+ code {
+ font-family: 'JetBrains Mono', monospace;
+ background: var(--accent-light);
+ color: var(--accent);
+ padding: 1px 6px; border-radius: 4px; font-size: 12.5px;
+ border: 1px solid #bfdbfe;
+ }
+
+ /* CONTROLS */
+ .controls {
+ display: flex; gap: 10px; align-items: center;
+ justify-content: center; width: 100%; max-width: 760px;
+ margin-bottom: 14px; flex-wrap: wrap;
+ }
+
+ .btn {
+ padding: 9px 20px; border-radius: 10px;
+ border: 1.5px solid var(--border);
+ background: var(--surface);
+ color: var(--text); font-size: 13.5px;
+ font-family: inherit; font-weight: 600;
+ cursor: pointer; transition: all 0.15s;
+ display: flex; align-items: center; gap: 6px;
+ box-shadow: 0 1px 2px rgba(0,0,0,.05);
+ }
+ .btn:hover { background: var(--surface2); border-color: var(--text-muted); }
+ .btn:active { transform: scale(0.97); }
+
+ .btn-know { background: var(--green); border-color: var(--green); color: white; }
+ .btn-know:hover { background: #15803d; border-color: #15803d; }
+ .btn-review { border-color: var(--red); color: var(--red); background: var(--red-light); }
+ .btn-review:hover { background: #fee2e2; }
+
+ /* KEYBOARD */
+ .kb-hint {
+ color: var(--text-soft); font-size: 11px; text-align: center; margin-bottom: 20px;
+ }
+ kbd {
+ background: var(--surface); border: 1.5px solid var(--border);
+ border-radius: 5px; padding: 1px 6px;
+ font-family: 'JetBrains Mono', monospace; font-size: 10px;
+ box-shadow: 0 1px 0 var(--border); color: var(--text-muted);
+ }
+
+ /* DONE */
+ .done-screen {
+ display: none; flex-direction: column; align-items: center;
+ gap: 14px; text-align: center; padding: 40px 36px;
+ background: var(--surface); border: 1.5px solid var(--border);
+ border-radius: 16px; width: 100%; max-width: 760px;
+ box-shadow: var(--shadow-card);
+ }
+ .done-screen.visible { display: flex; }
+ .done-emoji { font-size: 44px; }
+ .done-title { font-size: 20px; font-weight: 700; }
+ .done-sub { color: var(--text-muted); font-size: 13px; }
+
+ /* SCORE BAR */
+ .score-visual {
+ display: flex; gap: 0; width: 100%; max-width: 300px;
+ height: 8px; border-radius: 99px; overflow: hidden;
+ background: var(--border-soft);
+ }
+ .score-green { background: var(--green); transition: width 0.5s; }
+ .score-red { background: var(--red); transition: width 0.5s; }
+
+  .nav-controls {
+    display: flex; gap: 10px; justify-content: center;
+    width: 100%; max-width: 760px; margin-bottom: 12px;
+  }
+  .btn-nav { flex: 1; max-width: 140px; color: var(--text-muted); }
+  .btn-nav:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+
+ @media (max-width: 580px) {
+ .card-question { font-size: 16px; }
+ .card-answer { font-size: 13.5px; }
+ .card-face { padding: 24px 18px; }
+ h1 { font-size: 19px; }
+ .controls { gap: 8px; }
+ .btn { padding: 8px 14px; font-size: 13px; }
+ }
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo-row">
+ <div class="azure-icon">Az</div>
+ <h1>AZ-900 Flash Cards — Final Exam</h1>
+ </div>
+ <p class="subtitle">Part 2 (Slides 34+) · Part 3: Pricing &amp; Lifecycle · Part 4: Security · Microsoft Learn</p>
+</header>
+
+<div class="filter-bar">
+ <button class="filter-btn active" data-tag="all">All Cards</button>
+ <button class="filter-btn" data-tag="part2"> Part 2 — Storage &amp; Identity</button>
+ <button class="filter-btn" data-tag="part3"> Part 3 — Pricing</button>
+ <button class="filter-btn" data-tag="part4"> Part 4 — Security</button>
+ <button class="filter-btn" data-tag="mslearn"> MS Learn</button>
+</div>
+
+<div class="stats-row">
+ <div class="stat-chip chip-know"> Know <span id="know-count">0</span></div>
+ <div class="stat-chip chip-review"> Review <span id="review-count">0</span></div>
+ <div class="stat-chip chip-total"><span id="current-idx">1</span> / <span id="total-count">0</span></div>
+</div>
+
+<div class="progress-wrap">
+ <div class="progress-meta">
+ <span>Progress</span>
+ <span id="progress-pct">0%</span>
+ </div>
+ <div class="progress-track">
+ <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+ </div>
+</div>
+
+<div class="card-area" id="card-area">
+ <div class="card" id="flashcard" onclick="flipCard()">
+ <div class="card-face card-front">
+ <span class="card-number" id="card-number-front"></span>
+ <span class="card-tag" id="card-tag-front"></span>
+ <div class="card-question" id="card-question">Loading...</div>
+ <span class="card-hint"> Tap to reveal answer</span>
+ </div>
+ <div class="card-face card-back">
+ <span class="card-number" id="card-number-back"></span>
+ <span class="card-tag" id="card-tag-back"></span>
+ <div class="answer-label">Answer</div>
+ <div class="card-answer" id="card-answer"></div>
+ </div>
+ </div>
+</div>
+
+<div class="done-screen" id="done-screen">
+ <div class="done-emoji"></div>
+ <div class="done-title">Deck complete!</div>
+ <div class="score-visual">
+ <div class="score-green" id="done-green-bar" style="width:0%"></div>
+ <div class="score-red" id="done-red-bar" style="width:0%"></div>
+ </div>
+ <div class="done-sub" id="done-stats"></div>
+ <button class="btn" style="margin-top:6px" onclick="restartAll()"> Restart all</button>
+ <button class="btn btn-review" id="btn-retry-review" onclick="restartReview()"> Retry missed cards only</button>
+</div>
+
+<div class="controls">
+ <button class="btn btn-review" onclick="markCard('review')"> Review Later</button>
+ <button class="btn" onclick="flipCard()">Flip</button>
+ <button class="btn btn-know" onclick="markCard('know')"> Got It</button>
+</div>
+
+<div class="nav-controls">
+ <button class="btn btn-nav" id="btn-prev" onclick="navCard(-1)">&larr; Prev</button>
+ <button class="btn btn-nav" id="btn-next" onclick="navCard(1)">Next &rarr;</button>
+</div>
+
+<p class="kb-hint">
+ <kbd>Space</kbd> flip &nbsp;·&nbsp; <kbd>→</kbd> Got it &nbsp;·&nbsp; <kbd>←</kbd> Review &nbsp;·&nbsp; <kbd>P</kbd> Prev &nbsp;·&nbsp; <kbd>N</kbd> Next
+</p>
+
+<script>
+const ALL_CARDS = [
+ // =================== PART 2: STORAGE (Slides 34–43) ===================
+ { tag:"part2", q:"What are the three key characteristics of an Azure Storage Account?", a:"1. Must have a <b>globally unique name</b><br>2. Provides <b>over-the-internet access worldwide</b><br>3. Determines the available <b>storage services and redundancy options</b>" },
+ { tag:"part2", q:"What is LRS and how durable is it?", a:"<b>Locally Redundant Storage (LRS)</b>: replicates data 3× within a <b>single datacenter</b> in the primary region.<br>Durability: <b>11 nines</b> (99.999999999%)" },
+ { tag:"part2", q:"What is ZRS and how durable is it?", a:"<b>Zone-Redundant Storage (ZRS)</b>: replicates data across <b>3 Availability Zones</b> in the primary region.<br>Durability: <b>12 nines</b>" },
+ { tag:"part2", q:"What is GRS and how durable is it?", a:"<b>Geo-Redundant Storage (GRS)</b>: copies data to a <b>single datacenter in both primary and secondary regions</b>.<br>Durability: <b>16 nines</b>" },
+ { tag:"part2", q:"What is GZRS and how does it differ from GRS?", a:"<b>Geo-Zone-Redundant Storage (GZRS)</b>: uses <b>3 AZs in the primary region</b> + a single datacenter in the secondary region.<br>Durability: <b>16 nines</b> — more resilient than GRS at the primary region level." },
+ { tag:"part2", q:"Name the 5 Azure Storage services and their use cases.", a:"• <b>Blob</b>: unstructured data (text/binary)<br>• <b>Disk</b>: disks for VMs and apps<br>• <b>Queue</b>: message storage up to 64 KB each<br>• <b>Files</b>: network file share via SMB protocol<br>• <b>Tables</b>: schema-less structured non-relational data" },
+ { tag:"part2", q:"What is the public endpoint for Blob Storage?", a:"<code>https://&lt;account-name&gt;.blob.core.windows.net</code><br><br>Files → <code>.file.core.windows.net</code><br>Queue → <code>.queue.core.windows.net</code><br>Table → <code>.table.core.windows.net</code>" },
+ { tag:"part2", q:"What are the 4 Azure Storage access tiers and their minimum retention periods?", a:"• <b>Hot</b>: frequently accessed data — no minimum<br>• <b>Cool</b>: infrequently accessed — 30+ days<br>• <b>Cold</b>: rarely accessed — 90+ days<br>• <b>Archive</b>: rarely accessed, flexible latency — 180+ days" },
+ { tag:"part2", q:"What is Azure Migrate used for?", a:"A <b>unified migration platform</b> with integrated and standalone tools for <b>assessing and migrating</b> on-premises workloads to Azure." },
+ { tag:"part2", q:"What is Azure Data Box and when is it used?", a:"A <b>physical device</b> that stores up to <b>80 TB</b> of data. Used to migrate data to/from Azure when connectivity is <b>limited or unavailable</b>, or for disaster recovery backups and compliance scenarios." },
+ { tag:"part2", q:"Compare AzCopy, Azure Storage Explorer, and Azure File Sync.", a:"• <b>AzCopy</b>: CLI tool, copy blobs/files, <b>one-direction sync</b><br>• <b>Storage Explorer</b>: GUI (like Windows Explorer), cross-platform, uses AzCopy internally<br>• <b>Azure File Sync</b>: <b>bidirectional sync</b> between Azure & on-premises; cloud tiering keeps hot files local" },
+ // =================== PART 2: IDENTITY & SECURITY (Slides 44–56) ===================
+ { tag:"part2", q:"What is Microsoft Entra ID and what are its key capabilities?", a:"Microsoft Azure's <b>cloud-based identity and access management (IAM)</b> service. Capabilities:<br>• Authentication (employee sign-in)<br>• Single Sign-On (SSO)<br>• Application management<br>• B2B collaboration<br>• Device management" },
+ { tag:"part2", q:"What is Microsoft Entra Domain Services? Why use it instead of a traditional domain controller?", a:"Provides <b>cloud-based domain services</b> without managing domain controllers. Used to run <b>legacy apps</b> that can't use modern auth standards. Automatically syncs from Microsoft Entra ID." },
+ { tag:"part2", q:"What is the difference between Authentication and Authorization?", a:"<b>Authentication (AuthN)</b>: Verifies <i>who you are</i> — requests legitimate credentials<br><b>Authorization (AuthZ)</b>: Determines <i>what you can do</i> — defines data access and allowed actions" },
+ { tag:"part2", q:"What are the 3 factors in Multi-Factor Authentication (MFA)?", a:"MFA requires 2+ of:<br>• <b>Something you know</b> — password, PIN<br>• <b>Something you possess</b> — phone, security token<br>• <b>Something you are</b> — fingerprint, face (biometrics)" },
+ { tag:"part2", q:"What is Conditional Access and what signals does it use?", a:"Brings together signals to make decisions and <b>enforce organizational policies</b>.<br>Signals: User/group membership, IP location, Device, Application, Risk detection" },
+ { tag:"part2", q:"What is Role-Based Access Control (RBAC) in Azure?", a:"Provides <b>fine-grained access management</b> — grants users only the permissions needed for their job. Enables segregation of duties, controls Azure portal access, and manages resource permissions." },
+ { tag:"part2", q:"What is the Zero Trust security model?", a:"A security model that <b>never trusts, always verifies</b> — assumes the network is always compromised. Every access request is verified regardless of where it originates. Guiding principles: <b>Verify explicitly</b>, <b>Use least privilege</b>, <b>Assume breach</b>." },
+ { tag:"part2", q:"What is Microsoft Defender for Cloud?", a:"A <b>monitoring service</b> providing threat protection across Azure and on-premises. It:<br>• Provides security recommendations<br>• Detects and blocks malware<br>• Analyzes and identifies potential attacks<br>• Just-in-time access control for ports" },
+ // =================== PART 3: PRICING & LIFECYCLE ===================
+ { tag:"part3", q:"What are the 6 primary factors that affect Azure costs?", a:"1. <b>Resource Type</b> — meters vary by resource<br>2. <b>Services</b> — Enterprise, Web Direct, CSP pricing differs<br>3. <b>Location</b> — costs vary by Azure region<br>4. <b>Bandwidth</b> — outbound data transfer is charged by zone<br>5. <b>Reserved Instances</b> — commitment discounts<br>6. <b>Azure Hybrid Use Benefit</b> — reuse on-premises licenses" },
+ { tag:"part3", q:"What is Azure Reservations and what savings can it provide?", a:"Commit to <b>1-year or 3-year plans</b> for multiple products. Can reduce resource costs by up to <b>72%</b> compared to pay-as-you-go prices." },
+ { tag:"part3", q:"What is Azure Hybrid Use Benefit (HUB)?", a:"For customers with <b>Software Assurance</b>, allows using <b>existing on-premises licenses</b> on Azure at a reduced cost." },
+ { tag:"part3", q:"What is the Azure Pricing Calculator used for?", a:"Estimates the <b>cost of Azure products before purchasing</b>. Configurable options include: Region, Tier, Billing options, Support options, Programs/offers, Dev/Test pricing." },
+ { tag:"part3", q:"What is the TCO Calculator and how does it differ from the Pricing Calculator?", a:"<b>TCO (Total Cost of Ownership)</b>: estimates cost <b>savings when migrating from on-premises to Azure</b> — compares on-prem infrastructure costs vs Azure.<br><b>Pricing Calculator</b>: estimates the cost of Azure services only." },
+ { tag:"part3", q:"What are the 5 features of Azure Cost Management?", a:"• <b>Reporting</b>: billing reports<br>• <b>Data enrichment</b>: enrich cost data<br>• <b>Budgets</b>: set spend limits<br>• <b>Alerting</b>: notify when limits exceeded<br>• <b>Recommendations</b>: cost-saving suggestions" },
+ { tag:"part3", q:"What monthly downtime does each SLA level represent?", a:"• <b>99%</b> = 7h 18m 17s<br>• <b>99.5%</b> = 3h 39m 8s<br>• <b>99.9%</b> = 43m 49s<br>• <b>99.95%</b> = 21m 54s<br>• <b>99.99%</b> = 4m 22s<br>• <b>99.999%</b> = 26s" },
+ { tag:"part3", q:"What actions RAISE vs LOWER your composite SLA?", a:"<b>Raise SLA:</b> Availability Zones, Redundant systems<br><b>Lower SLA:</b> Adding more dependent services in series, choosing free or non-SLA services" },
+ { tag:"part3", q:"How is a Composite SLA calculated? Give an example.", a:"Multiply the SLA percentages of all dependent services.<br>Example: 99.9% × 99.95% = <b>~99.85%</b> composite SLA.<br>Adding services always reduces the composite SLA." },
+ { tag:"part3", q:"What is the difference between Public Preview and General Availability (GA)?", a:"<b>Public Preview</b>: Beta feature open to all Azure customers to test and provide feedback. <b>No SLA guarantee</b>.<br><b>GA (Generally Available)</b>: Feature is fully released, supported, regionally available, and backed by an <b>SLA</b>." },
+ { tag:"part3", q:"Name 6 ways to minimize Azure costs.", a:"1. Use Pricing / TCO calculators for analysis<br>2. Monitor with Azure Advisor & apply recommendations<br>3. Set spending limits<br>4. Use Azure Reservations + Hybrid Benefit<br>5. Choose low-cost regions where possible<br>6. Apply <b>Tags</b> to identify cost owners" },
+ { tag:"part3", q:"What is Azure Advisor's role in cost management?", a:"A monitoring tool that provides <b>personalized recommendations</b> to reduce costs, improve performance, security, and reliability. Recommendations can be applied directly from the portal." },
+ // =================== PART 4: SECURITY ===================
+ { tag:"part4", q:"What is Azure Security Center (Microsoft Defender for Cloud)?", a:"A <b>monitoring service</b> with threat protection across Azure and on-premises. Key features:<br>• Security Alerts<br>• Policy Compliance<br>• Secure Score<br>• Resource Security Hygiene<br>• Just-in-time port access" },
+ { tag:"part4", q:"What is the Secure Score in Azure Security Center?", a:"A <b>single aggregated score</b> that continually assesses all your Azure resources for security issues, giving you a snapshot of your current security posture. Higher = more secure." },
+ { tag:"part4", q:"What is Azure Sentinel? What do SIEM and SOAR stand for?", a:"Azure Sentinel is a <b>SIEM + SOAR</b> solution for enterprise security analytics and threat intelligence.<br><b>SIEM</b>: Security Information and Event Management<br><b>SOAR</b>: Security Orchestration Automated Response" },
+ { tag:"part4", q:"What are Azure Sentinel's built-in connectors?", a:"• Office 365<br>• Azure Active Directory<br>• Azure Advanced Threat Protection<br>• Microsoft Cloud App Security" },
+ { tag:"part4", q:"What is Azure Key Vault and what does it manage?", a:"Stores application secrets in a <b>centralized cloud location</b> with controlled access and logging.<br>Manages: Secrets, Cryptographic keys, Certificates, and secrets backed by <b>Hardware Security Modules (HSMs)</b>" },
+ { tag:"part4", q:"What is Azure Dedicated Host and what are its 3 benefits?", a:"Physical servers <b>dedicated to a single organization's</b> VMs.<br>Benefits:<br>1. Hardware isolation at server level<br>2. Control over maintenance event timing<br>3. Aligned with Azure Hybrid Use Benefits" },
+ { tag:"part4", q:"What are the 7 layers of the Defense in Depth model?", a:"(Outside → Inside)<br>1. Physical Security<br>2. Identity & Access<br>3. Perimeter<br>4. Network<br>5. Compute<br>6. Application<br>7. Data<br><br>Each layer isolates attacks from the next." },
+ { tag:"part4", q:"In the Shared Security Model, who is responsible for what in IaaS vs SaaS?", a:"• <b>IaaS</b>: Customer manages OS, apps, data. Microsoft manages physical hosts, network, datacenter.<br>• <b>PaaS</b>: Shared responsibility for OS and apps.<br>• <b>SaaS</b>: Microsoft manages almost everything; customer manages data and access only." },
+ { tag:"part4", q:"What are Network Security Groups (NSGs) and what do they filter?", a:"Filter <b>network traffic to/from Azure resources</b> on Virtual Networks.<br>• Inbound and outbound rules<br>• Filter by source/destination IP, port, and protocol<br>• Azure applies default baseline rules; override with higher-priority rules" },
+ { tag:"part4", q:"What is Azure Firewall and how does it differ from NSG?", a:"<b>Azure Firewall</b>: Managed, stateful <b>Firewall-as-a-Service (FaaS)</b>. Grants/denies access based on IP. Includes built-in high availability, cloud scalability, and Azure Monitor logging.<br><b>NSG</b>: Simpler layer-4 traffic filter at the subnet/NIC level." },
+ { tag:"part4", q:"What are the two tiers of Azure DDoS Protection?", a:"<b>Basic</b>: Automatically enabled in Azure at no extra cost.<br><b>Standard</b>: Adds mitigation capabilities tuned specifically for Azure Virtual Network resources; alerts, metrics, and policies." },
+ // =================== MS LEARN MATERIAL ===================
+ { tag:"mslearn", q:"What are the 3 domains on the AZ-900 exam and their weightings?", a:"1. <b>Cloud Concepts</b> — 25–30%<br>2. <b>Azure Architecture and Services</b> — 35–40%<br>3. <b>Azure Management and Governance</b> — 30–35%" },
+ { tag:"mslearn", q:"What is Azure Policy? How is it different from RBAC?", a:"<b>Azure Policy</b>: Enforces <b>organizational standards and compliance rules</b> on Azure resources (e.g., allowed regions, required tags).<br><b>RBAC</b>: Controls <b>who can do what</b> (access management).<br>Policy = what resources look like; RBAC = who can act on them." },
+ { tag:"mslearn", q:"What are Resource Locks in Azure and what are the two types?", a:"Prevent accidental deletion or modification of Azure resources.<br>• <b>CanNotDelete</b>: Read and modify allowed; delete blocked.<br>• <b>ReadOnly</b>: Only read allowed; modification and deletion blocked." },
+ { tag:"mslearn", q:"What is Azure Blueprints and what does it combine?", a:"Packages <b>Role Assignments + Policy Assignments + ARM Templates + Resource Groups</b> together to enable repeatable, compliant environment deployments at scale." },
+ { tag:"mslearn", q:"What is the Service Trust Portal?", a:"A Microsoft portal providing access to <b>compliance documentation, audit reports, data protection information</b>, and trust resources for Azure and Microsoft services." },
+ { tag:"mslearn", q:"What is Azure Monitor and what can it do?", a:"A <b>full-stack monitoring service</b> for collecting, analyzing, and acting on telemetry from Azure and on-premises.<br>Features: Metrics, Logs, Alerts, Dashboards, Application Insights, integration with Log Analytics." },
+ { tag:"mslearn", q:"What is Azure Service Health?", a:"Provides <b>personalized alerts and guidance</b> when Azure service issues affect you. Tracks: Service incidents, planned maintenance, health advisories specific to your subscriptions and regions." },
+ { tag:"mslearn", q:"What is Azure Advisor?", a:"A <b>personalized cloud consultant</b> that analyzes your Azure usage and recommends improvements across 5 pillars: <b>Cost</b>, Reliability, Security, Operational Excellence, and Performance." },
+ { tag:"mslearn", q:"What are Tags in Azure and why are they used?", a:"Name-value pairs attached to Azure resources for <b>organization, cost attribution, governance, and automation</b>. Example: <code>Environment: Production</code>, <code>CostCenter: Finance</code>. Tags do NOT inherit to child resources by default." },
+ { tag:"mslearn", q:"What is the difference between Spot Pricing and Reserved Instances?", a:"<b>Spot Pricing</b>: Uses Azure's unused capacity at up to <b>90% discount</b> — workload can be evicted anytime; best for interruptible workloads.<br><b>Reserved Instances</b>: 1–3 year commitment for up to <b>72% discount</b> — guaranteed capacity." },
+ { tag:"mslearn", q:"What is Passwordless authentication in Azure? Give 3 examples.", a:"Authentication without a password, using strong factors:<br>• <b>Windows Hello for Business</b> (PIN + biometrics)<br>• <b>Microsoft Authenticator app</b> (phone approval)<br>• <b>FIDO2 security keys</b> (physical hardware key)" },
+ { tag:"mslearn", q:"What is Single Sign-On (SSO) in Microsoft Entra ID?", a:"Allows users to <b>sign in once</b> and access multiple applications and services without re-authenticating. Reduces password fatigue, simplifies IT management, and improves security." },
+ { tag:"mslearn", q:"What is the purpose of Microsoft Purview?", a:"A <b>unified data governance service</b> that helps organizations manage, protect, and understand their data across on-premises, multi-cloud, and SaaS environments. Provides data map, classification, and compliance insights." },
+ { tag:"mslearn", q:"What is the purpose of the Azure Pricing Calculator vs Azure Cost Management?", a:"<b>Pricing Calculator</b>: <i>Before</i> deployment — estimate costs of planned Azure resources.<br><b>Azure Cost Management</b>: <i>After</i> deployment — monitor, analyze, and optimize actual spending with budgets and alerts." },
+ { tag:"mslearn", q:"What is an Azure subscription and what are the 3 main subscription types?", a:"A subscription is a <b>logical container for Azure resources</b> linked to a billing account.<br>Types: <b>Free Trial</b>, <b>Pay-As-You-Go</b>, <b>Enterprise Agreement</b> (and CSP). Each subscription has its own resource limits and billing boundary." },
+ { tag:"mslearn", q:"What is the Microsoft Entra External ID B2B feature?", a:"Allows <b>external users (partners, vendors)</b> to access your organization's Azure resources using their own credentials. They sign in with their existing identity — no new account needed in your directory." },
+];
+
+let currentDeck = [];
+let currentIndex = 0;
+let isFlipped = false;
+let knowCount = 0;
+let reviewCount = 0;
+let seenCount = 0;
+let currentFilter = 'all';
+let reviewDeck = [];
+
+function buildDeck(filter) {
+ return filter === 'all' ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.tag === filter);
+}
+
+function shuffle(arr) {
+ for (let i = arr.length - 1; i > 0; i--) {
+ const j = Math.floor(Math.random() * (i + 1));
+ [arr[i], arr[j]] = [arr[j], arr[i]];
+ }
+ return arr;
+}
+
+function startDeck(deck) {
+ currentDeck = shuffle(deck);
+ currentIndex = 0; knowCount = 0; reviewCount = 0; seenCount = 0; reviewDeck = [];
+ document.getElementById('done-screen').classList.remove('visible');
+ document.getElementById('card-area').style.display = 'block';
+ document.querySelector('.controls').style.display = 'flex';
+ document.querySelector('.nav-controls').style.display = 'flex';
+ document.querySelector('.kb-hint').style.display = 'block';
+ renderCard(); updateStats();
+}
+
+const TAG_LABELS = { part2:'Part 2', part3:'Part 3', part4:'Part 4', mslearn:'MS Learn' };
+
+function renderCard() {
+ const card = currentDeck[currentIndex];
+ if (!card) { showDone(); return; }
+
+ const fc = document.getElementById('flashcard');
+ fc.classList.remove('flipped');
+ isFlipped = false;
+
+ document.getElementById('card-question').innerHTML = card.q;
+ document.getElementById('card-answer').innerHTML = card.a;
+
+ const label = TAG_LABELS[card.tag] || card.tag;
+ const cls = 'card-tag tag-' + card.tag;
+ const numTxt = (currentIndex + 1) + '/' + currentDeck.length;
+
+ ['front','back'].forEach(s => {
+ document.getElementById('card-tag-' + s).className = cls;
+ document.getElementById('card-tag-' + s).textContent = label;
+ document.getElementById('card-number-' + s).textContent = numTxt;
+ });
+ updateStats();
+ updateNavButtons();
+}
+
+function navCard(dir) {
+  const next = currentIndex + dir;
+  if (next < 0 || next >= currentDeck.length) return;
+  currentIndex = next;
+  renderCard();
+  updateStats();
+}
+
+function updateNavButtons() {
+  const prev = document.getElementById('btn-prev');
+  const next = document.getElementById('btn-next');
+  if (prev) prev.disabled = currentIndex === 0;
+  if (next) next.disabled = currentIndex >= currentDeck.length - 1;
+}
+
+function flipCard() {
+ isFlipped = !isFlipped;
+ document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+}
+
+function markCard(result) {
+ if (!isFlipped) { flipCard(); return; }
+ if (result === 'know') knowCount++;
+ else { reviewCount++; reviewDeck.push(currentDeck[currentIndex]); }
+ seenCount++;
+ currentIndex++;
+ if (currentIndex >= currentDeck.length) { showDone(); return; }
+ renderCard(); updateStats();
+}
+
+function updateStats() {
+ const total = currentDeck.length;
+ const pct = total ? Math.round((seenCount / total) * 100) : 0;
+ document.getElementById('know-count').textContent = knowCount;
+ document.getElementById('review-count').textContent = reviewCount;
+ document.getElementById('current-idx').textContent = Math.min(currentIndex + 1, total);
+ document.getElementById('total-count').textContent = total;
+ document.getElementById('progress-fill').style.width = pct + '%';
+ document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function showDone() {
+ document.getElementById('card-area').style.display = 'none';
+ document.querySelector('.controls').style.display = 'none';
+ document.querySelector('.nav-controls').style.display = 'none';
+ document.querySelector('.kb-hint').style.display = 'none';
+ const screen = document.getElementById('done-screen');
+ screen.classList.add('visible');
+ const total = currentDeck.length;
+ const pct = total ? Math.round((knowCount / total) * 100) : 0;
+ document.getElementById('done-stats').textContent =
+ `Got ${knowCount} of ${total} correct (${pct}%) · ${reviewCount} to review`;
+ document.getElementById('done-green-bar').style.width = pct + '%';
+ document.getElementById('done-red-bar').style.width = (100 - pct) + '%';
+ document.getElementById('btn-retry-review').style.display = reviewDeck.length > 0 ? '' : 'none';
+}
+
+function restartAll() { startDeck(buildDeck(currentFilter)); }
+function restartReview() { if (reviewDeck.length) startDeck([...reviewDeck]); }
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+ btn.addEventListener('click', () => {
+ document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+ btn.classList.add('active');
+ currentFilter = btn.dataset.tag;
+ startDeck(buildDeck(currentFilter));
+ });
+});
+
+document.addEventListener('keydown', e => {
+ if (e.code === 'Space')       { e.preventDefault(); flipCard(); }
+ else if (e.code === 'ArrowRight') { if (isFlipped) markCard('know');   else flipCard(); }
+ else if (e.code === 'ArrowLeft')  { if (isFlipped) markCard('review'); else flipCard(); }
+ else if (e.code === 'KeyN')  navCard(1);
+ else if (e.code === 'KeyP')  navCard(-1);
+});
+
+startDeck(buildDeck('all'));
+</script>
+</body>
+</html>
